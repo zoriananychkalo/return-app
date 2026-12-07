@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Enter code · Re-turn App prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:#E9EEF7;font-family:Inter,system-ui,sans-serif}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid #0052FF;outline-offset:2px}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#phone{width:390px;height:844px;flex:none;transform-origin:center center;box-shadow:0 30px 80px rgba(10,31,68,.25);border-radius:44px;overflow:hidden;background:#fff}
+@media (max-width:430px){#phone{border-radius:0;box-shadow:none}}
+#note{position:fixed;left:0;right:0;bottom:6px;text-align:center;font-size:12px;color:#4A5A73}
+@media (max-width:430px){#note{display:none}}
+</style></head><body>
+<div id="stage"><div id="phone">
+<div style="width:390px;height:844px;box-sizing:border-box;position:relative;overflow:hidden;background:#F4F7FB;color:#0A1F44;padding:56px 20px 36px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:center;gap:12px">
+<a href="Scan.html" aria-label="Back to scanner" style="width:48px;height:48px;border-radius:24px;background:#fff;border:1px solid #DCE3EE;box-sizing:border-box;display:flex;align-items:center;justify-content:center">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A1F44" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a>
+<div style="font-size:20px;font-weight:700">Enter the code by hand</div></div>
+<div style="font-size:15px;line-height:1.45;color:#4A5A73">Type the 12 digits printed under the barcode on your voucher.</div>
+<div id="disp" aria-live="polite" style="background:#fff;border:2px solid #0052FF;border-radius:16px;height:72px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;letter-spacing:2px;font-variant-numeric:tabular-nums"></div>
+<div id="err" style="display:none;background:#FFE5E0;color:#8A1F11;border-radius:14px;padding:12px 14px;font-size:14px;font-weight:600">This voucher has already been used, so it can’t be added again.</div>
+<div id="pad" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:4px"></div>
+<div style="margin-top:auto;display:flex;flex-direction:column;gap:10px">
+<button id="add" disabled style="height:56px;border-radius:16px;border:0;background:#B9C4D8;color:#fff;font-size:17px;font-weight:700">Add voucher</button>
+<div style="text-align:center;font-size:12px;color:#4A5A73">Try the sample code, or 5391 2208 4417 to see a used voucher rejected</div></div></div>
+</div></div>
+<div id="note">Concept prototype by students · not an official Re-turn app · sample data only</div>
+<script>
+function fit(){var p=document.getElementById('phone');var s=Math.min(innerWidth/390,(innerHeight-(innerWidth>430?34:0))/844);p.style.transform='scale('+s+')';}
+addEventListener('resize',fit);fit();
+var d='',pad=document.getElementById('pad'),disp=document.getElementById('disp'),add=document.getElementById('add'),err=document.getElementById('err');
+var keys=['1','2','3','4','5','6','7','8','9','Sample','0','⌫'];
+pad.innerHTML=keys.map(function(k){var sm=k=='Sample';return '<button data-k="'+k+'" style="height:60px;border-radius:16px;border:1px solid #DCE3EE;background:'+(sm?'#E6EFFF':'#fff')+';color:'+(sm?'#0052FF':'#0A1F44')+';font-size:'+(sm?'15':'24')+'px;font-weight:700">'+k+'</button>'}).join('');
+function fmt(){var g=d.match(/.{1,4}/g)||[];return g.join(' ');}
+function draw(){disp.innerHTML=d?fmt():'<span style="color:#B9C4D8">0000 0000 0000</span>';var ok=d.length==12;add.disabled=!ok;add.style.background=ok?'#0052FF':'#B9C4D8';err.style.display='none';}
+function press(k){if(k=='⌫')d=d.slice(0,-1);else if(k=='Sample')d='740255183096';else if(d.length<12)d+=k;draw();}
+pad.onclick=function(e){var b=e.target.closest('button');if(b)press(b.dataset.k)};
+add.onclick=function(){if(d=='539122084417'){err.style.display='block';}else if(d.length==12){location.href='Scanned.html';}};
+addEventListener('keydown',function(e){if(/^[0-9]$/.test(e.key))press(e.key);else if(e.key=='Backspace')press('⌫');else if(e.key=='Enter')add.click();});
+draw();
+</script></body></html>

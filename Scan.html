@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Scan · Re-turn App prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:#E9EEF7;font-family:Inter,system-ui,sans-serif}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid #0052FF;outline-offset:2px}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#phone{width:390px;height:844px;flex:none;transform-origin:center center;box-shadow:0 30px 80px rgba(10,31,68,.25);border-radius:44px;overflow:hidden;background:#fff}
+@media (max-width:430px){#phone{border-radius:0;box-shadow:none}}
+#note{position:fixed;left:0;right:0;bottom:6px;text-align:center;font-size:12px;color:#4A5A73}
+@media (max-width:430px){#note{display:none}}
+</style></head><body>
+<div id="stage"><div id="phone">
+<div style="width:390px;height:844px;box-sizing:border-box;position:relative;overflow:hidden;background:#06122B;font-family:Inter,system-ui,sans-serif;color:#fff">
+<div style="position:absolute;left:0;right:0;top:0;padding:56px 20px 0;display:flex;align-items:center;justify-content:space-between">
+<a href="Home.html" aria-label="Close scanner" style="width:48px;height:48px;border-radius:24px;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.400" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
+<div style="font-size:18px;font-weight:700">Scan voucher</div>
+<div style="width:48px;height:48px;border-radius:24px;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L5 14h6l-1 8 8-12h-6z"></path></svg></div>
+</div>
+<a href="Scanned.html" aria-label="Scan the voucher in view" style="position:absolute;left:35px;top:200px;width:320px;height:320px;display:block">
+<div style="position:absolute;inset:0;border-radius:28px;background:rgba(255,255,255,.06)"></div>
+<div style="position:absolute;left:0;top:0;width:56px;height:56px;border-left:5px solid #99FFBF;border-top:5px solid #99FFBF;border-top-left-radius:28px;box-sizing:border-box"></div>
+<div style="position:absolute;right:0;top:0;width:56px;height:56px;border-right:5px solid #99FFBF;border-top:5px solid #99FFBF;border-top-right-radius:28px;box-sizing:border-box"></div>
+<div style="position:absolute;left:0;bottom:0;width:56px;height:56px;border-left:5px solid #99FFBF;border-bottom:5px solid #99FFBF;border-bottom-left-radius:28px;box-sizing:border-box"></div>
+<div style="position:absolute;right:0;bottom:0;width:56px;height:56px;border-right:5px solid #99FFBF;border-bottom:5px solid #99FFBF;border-bottom-right-radius:28px;box-sizing:border-box"></div>
+<svg style="position:absolute;left:50px;top:110px" width="220" height="100" viewBox="0 0 220 100" aria-hidden="true"><g fill="#fff" opacity=".85"><rect x="0" width="4" height="100"></rect><rect x="9" width="2" height="100"></rect><rect x="16" width="7" height="100"></rect><rect x="28" width="3" height="100"></rect><rect x="36" width="5" height="100"></rect><rect x="47" width="2" height="100"></rect><rect x="55" width="8" height="100"></rect><rect x="69" width="3" height="100"></rect><rect x="78" width="4" height="100"></rect><rect x="88" width="2" height="100"></rect><rect x="96" width="7" height="100"></rect><rect x="109" width="3" height="100"></rect><rect x="118" width="5" height="100"></rect><rect x="129" width="2" height="100"></rect><rect x="137" width="8" height="100"></rect><rect x="151" width="3" height="100"></rect><rect x="160" width="4" height="100"></rect><rect x="170" width="2" height="100"></rect><rect x="178" width="7" height="100"></rect><rect x="191" width="3" height="100"></rect><rect x="200" width="5" height="100"></rect><rect x="211" width="4" height="100"></rect></g></svg>
+<div style="position:absolute;left:24px;right:24px;top:158px;height:3px;border-radius:2px;background:#99FFBF;box-shadow:0 0 18px #99FFBF"></div>
+</a>
+<div style="position:absolute;left:0;right:0;top:548px;text-align:center;padding:0 40px">
+<div style="font-size:20px;font-weight:700">Point at the barcode</div>
+<div style="font-size:15px;line-height:1.45;color:#C9D6EE;margin-top:6px">Hold your phone steady. It scans on its own. Tap the frame to preview the next screen.</div>
+</div>
+<div style="position:absolute;left:24px;right:24px;bottom:44px;display:flex;flex-direction:column;gap:12px">
+<a href="ManualCode.html" style="height:56px;border-radius:16px;background:#fff;color:#0A1F44;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A1F44" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"></path></svg>
+Enter the code by hand</a>
+<div style="text-align:center;font-size:13px;color:#C9D6EE">Already used vouchers are rejected automatically</div>
+</div>
+</div>
+</div></div>
+<div id="note">Concept prototype by students · not an official Re-turn app · sample data only</div>
+<script>
+function fit(){var p=document.getElementById('phone');var s=Math.min(innerWidth/390,(innerHeight-(innerWidth>430?34:0))/844);p.style.transform='scale('+s+')';}
+addEventListener('resize',fit);fit();
+var bolt=document.querySelector('svg path[d^="M13 2L5 14"]').closest('svg'),fl=bolt.parentElement,fon=false;
+fl.setAttribute('role','button');fl.setAttribute('tabindex','0');fl.setAttribute('aria-label','Flash');fl.setAttribute('aria-pressed','false');fl.style.cursor='pointer';fl.style.transition='background .15s';
+function tf(){fon=!fon;fl.setAttribute('aria-pressed',fon);fl.style.background=fon?'#FFFFFF':'rgba(255,255,255,.16)';bolt.setAttribute('stroke',fon?'#0A1F44':'#fff');bolt.setAttribute('fill',fon?'#0A1F44':'none');}
+fl.onclick=tf;fl.onkeydown=function(e){if(e.key=='Enter'||e.key==' '){e.preventDefault();tf();}};
+</script></body></html>

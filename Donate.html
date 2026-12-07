@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Donate · Re-turn App prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:#E9EEF7;font-family:Inter,system-ui,sans-serif}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid #0052FF;outline-offset:2px}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#phone{width:390px;height:844px;flex:none;transform-origin:center center;box-shadow:0 30px 80px rgba(10,31,68,.25);border-radius:44px;overflow:hidden;background:#fff}
+@media (max-width:430px){#phone{border-radius:0;box-shadow:none}}
+#note{position:fixed;left:0;right:0;bottom:6px;text-align:center;font-size:12px;color:#4A5A73}
+@media (max-width:430px){#note{display:none}}
+</style></head><body>
+<div id="stage"><div id="phone">
+<div style="width:390px;height:844px;box-sizing:border-box;position:relative;overflow:hidden;background:#F4F7FB;font-family:Inter,system-ui,sans-serif;color:#0A1F44;padding:56px 20px 36px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:center;gap:12px">
+<a href="Home.html" aria-label="Back to wallet" style="width:48px;height:48px;border-radius:24px;background:#fff;border:1px solid #DCE3EE;box-sizing:border-box;display:flex;align-items:center;justify-content:center">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A1F44" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a>
+<div style="font-size:20px;font-weight:700">Donate a voucher</div>
+</div>
+<div style="background:#0052FF;color:#fff;border-radius:20px;padding:18px 20px;display:flex;align-items:center;justify-content:space-between">
+<div>
+<div style="font-size:14px;font-weight:600;color:#DCE8FF">You're giving</div>
+<div style="font-size:36px;font-weight:800;letter-spacing:-1px;line-height:1.1">€2.40</div>
+</div>
+<div style="font-size:13px;font-weight:600;background:rgba(255,255,255,.18);padding:6px 12px;border-radius:20px">Voucher from 24 Oct</div>
+</div>
+<div style="font-size:18px;font-weight:700;margin-top:4px">Choose a charity</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div id="chs" style="display:contents"></div>
+</div>
+<div style="background:#fff;border:1px solid #DCE3EE;border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:12px;min-height:64px">
+<div style="flex:1">
+<div style="font-size:15px;font-weight:700">Show my name on leaderboards</div>
+<div style="font-size:13px;color:#4A5A73">Switch off to give anonymously</div>
+</div>
+<button id="tg" aria-pressed="true" aria-label="Show my name on leaderboards" style="width:56px;height:32px;border-radius:16px;border:0;padding:0;position:relative;background:#0052FF">
+<div id="knob" style="position:absolute;top:4px;left:28px;transition:left .15s;width:24px;height:24px;border-radius:12px;background:#fff"></div>
+</button>
+</div>
+<div style="margin-top:auto;display:flex;flex-direction:column;gap:10px">
+<a id="go" href="Thanks.html" style="height:56px;border-radius:16px;background:#0052FF;color:#fff;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px">Donate €2.40</a>
+<div style="text-align:center;font-size:12px;color:#4A5A73">Charities shown are examples for this prototype</div>
+</div>
+</div>
+</div></div>
+<div id="note">Concept prototype by students · not an official Re-turn app · sample data only</div>
+<script>
+function fit(){var p=document.getElementById('phone');var s=Math.min(innerWidth/390,(innerHeight-(innerWidth>430?34:0))/844);p.style.transform='scale('+s+')';}
+addEventListener('resize',fit);fit();
+var L=[['seas','Clean Seas Trust','Beach and river clean-ups','C'],['food','Foodshare Network','Meals for families in need','F'],['youth','Open Minds Youth Fund','Mental health support for young people','O']],sel='seas',on=true;
+function draw(){document.getElementById('chs').innerHTML=L.map(function(c){var s=c[0]==sel,bc=s?'#0052FF':'#DCE3EE';return '<button data-id="'+c[0]+'" aria-pressed="'+s+'" style="text-align:left;width:100%;box-sizing:border-box;min-height:72px;border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:12px;color:#0A1F44;border:2px solid '+bc+';background:'+(s?'#EEF4FF':'#FFFFFF')+'"><div style="width:40px;height:40px;border-radius:12px;background:#E6EFFF;display:flex;align-items:center;justify-content:center;font-weight:800;color:#0052FF;font-size:16px">'+c[3]+'</div><div style="flex:1"><div style="font-size:16px;font-weight:700">'+c[1]+'</div><div style="font-size:13px;color:#4A5A73;line-height:1.35">'+c[2]+'</div></div><div style="width:24px;height:24px;border-radius:12px;border:2px solid '+bc+';box-sizing:border-box;display:flex;align-items:center;justify-content:center">'+(s?'<div style="width:12px;height:12px;border-radius:6px;background:#0052FF"></div>':'')+'</div></button>'}).join('');}
+document.getElementById('chs').addEventListener('click',function(e){var b=e.target.closest('button');if(b){sel=b.dataset.id;draw();}});
+document.getElementById('tg').onclick=function(){on=!on;this.setAttribute('aria-pressed',on);this.style.background=on?'#0052FF':'#8A97AD';document.getElementById('knob').style.left=on?'28px':'4px';};
+draw();
+var V={'1':['2.40','16','24 Oct','12 Nov','5391 2208 4417','w','Expires in 18 days. Use it or donate it before 12 Nov.'],'2':['3.15','21','17 Oct','20 Dec','6073 1184 9025','ok','Valid until 20 Dec. Plenty of time to spend or donate it.'],'3':['1.80','12','9 Oct','8 Jan','2846 7710 5531','ok','Valid until 8 Jan. Plenty of time to spend or donate it.'],'new':['3.60','24','Just now','22 Jan 2027','7402 5518 3096','ok','Valid until 22 Jan 2027. Plenty of time to spend or donate it.']};var q=new URLSearchParams(location.search),id=q.get('v');if(!V[id])id='1';var v=V[id];
+document.querySelectorAll('div,a').forEach(function(e){if(e.children.length==0){var t=e.textContent.trim();
+ if(t=='€2.40')e.textContent='€'+v[0];else if(t=='Donate €2.40')e.textContent='Donate €'+v[0];else if(t=='Voucher from 24 Oct')e.textContent=(id=='new'?'Voucher from today':'Voucher from '+v[2]);}});
+var go=document.getElementById('go');go.addEventListener('click',function(){go.href='Thanks.html?v='+id+'&c='+sel+'&n='+(on?1:0);});
+</script></body></html>

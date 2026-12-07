@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sign up · Re-turn App prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:#E9EEF7;font-family:Inter,system-ui,sans-serif}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid #0052FF;outline-offset:2px}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#phone{width:390px;height:844px;flex:none;transform-origin:center center;box-shadow:0 30px 80px rgba(10,31,68,.25);border-radius:44px;overflow:hidden;background:#fff}
+@media (max-width:430px){#phone{border-radius:0;box-shadow:none}}
+#note{position:fixed;left:0;right:0;bottom:6px;text-align:center;font-size:12px;color:#4A5A73}
+@media (max-width:430px){#note{display:none}}
+</style></head><body>
+<div id="stage"><div id="phone">
+<div style="width:390px;height:844px;box-sizing:border-box;position:relative;overflow:hidden;background:#F4F7FB;color:#0A1F44;padding:56px 20px 32px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:center;gap:12px">
+<a href="index.html" aria-label="Back" style="width:48px;height:48px;border-radius:24px;background:#fff;border:1px solid #DCE3EE;box-sizing:border-box;display:flex;align-items:center;justify-content:center">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A1F44" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a>
+<div style="font-size:20px;font-weight:700">Create your account</div></div>
+<div style="background:#E3E9F4;border-radius:16px;padding:4px;display:flex;gap:4px">
+<button id="tu" style="flex:1;height:44px;border:0;border-radius:12px;font-size:15px;font-weight:700">University or college</button><button id="tp" style="flex:1;height:44px;border:0;border-radius:12px;font-size:15px;font-weight:700">Personal</button></div>
+<div id="gu" style="display:flex;flex-direction:column;gap:14px"><div style="background:#99FFBF;border-radius:16px;padding:12px 14px;font-size:14px;font-weight:600;line-height:1.4;color:#0A1F44">Join your university’s leaderboard. We’ll check your student email to confirm where you study.</div><label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:#0A1F44"><span>University or college</span><select style="height:52px;border-radius:14px;border:2px solid #DCE3EE;background:#fff;padding:0 14px;font-size:16px;font-family:inherit;color:#0A1F44;box-sizing:border-box;width:100%;appearance:auto"><option>ATU Sligo</option><option>University College Dublin</option><option>Trinity College Dublin</option><option>University College Cork</option><option>University of Galway</option><option>Dublin City University</option><option>University of Limerick</option><option>Maynooth University</option><option>Another college</option></select></label><label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:#0A1F44"><span>Student email</span><input type="email" placeholder="you@yourcollege.ie" autocomplete="email" style="height:52px;border-radius:14px;border:2px solid #DCE3EE;background:#fff;padding:0 14px;font-size:16px;font-family:inherit;color:#0A1F44;box-sizing:border-box;width:100%"></label><label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:#0A1F44"><span>Password</span><input type="password" placeholder="At least 8 characters" autocomplete="new-password" style="height:52px;border-radius:14px;border:2px solid #DCE3EE;background:#fff;padding:0 14px;font-size:16px;font-family:inherit;color:#0A1F44;box-sizing:border-box;width:100%"></label></div>
+<div id="gp" style="display:none;flex-direction:column;gap:14px"><div style="background:#E6EFFF;border-radius:16px;padding:12px 14px;font-size:14px;font-weight:600;line-height:1.4;color:#0043D1">No university? No problem. You can scan, store and donate right away, and add a university later in Profile.</div><label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:#0A1F44"><span>Your name</span><input type="text" placeholder="Aoife" autocomplete="name" style="height:52px;border-radius:14px;border:2px solid #DCE3EE;background:#fff;padding:0 14px;font-size:16px;font-family:inherit;color:#0A1F44;box-sizing:border-box;width:100%"></label><label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:#0A1F44"><span>Email</span><input type="email" placeholder="you@example.com" autocomplete="email" style="height:52px;border-radius:14px;border:2px solid #DCE3EE;background:#fff;padding:0 14px;font-size:16px;font-family:inherit;color:#0A1F44;box-sizing:border-box;width:100%"></label><label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:#0A1F44"><span>Password</span><input type="password" placeholder="At least 8 characters" autocomplete="new-password" style="height:52px;border-radius:14px;border:2px solid #DCE3EE;background:#fff;padding:0 14px;font-size:16px;font-family:inherit;color:#0A1F44;box-sizing:border-box;width:100%"></label></div>
+<div style="margin-top:auto;display:flex;flex-direction:column;gap:10px">
+<a href="Home.html" style="height:56px;border-radius:16px;background:#0052FF;color:#fff;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center">Create account</a>
+<div style="text-align:center;font-size:13px;color:#4A5A73">Already have an account? <a href="Home.html" style="color:#0052FF;font-weight:700;text-decoration:underline">Log in</a></div>
+<div style="text-align:center;font-size:12px;color:#4A5A73">Prototype only: nothing you type is saved or sent</div></div></div>
+</div></div>
+<div id="note">Concept prototype by students · not an official Re-turn app · sample data only</div>
+<script>
+function fit(){var p=document.getElementById('phone');var s=Math.min(innerWidth/390,(innerHeight-(innerWidth>430?34:0))/844);p.style.transform='scale('+s+')';}
+addEventListener('resize',fit);fit();
+function tab(u){document.getElementById('gu').style.display=u?'flex':'none';document.getElementById('gp').style.display=u?'none':'flex';[['tu',u],['tp',!u]].forEach(function(x){var e=document.getElementById(x[0]);e.setAttribute('aria-pressed',x[1]);e.style.background=x[1]?'#FFFFFF':'transparent';e.style.color=x[1]?'#0052FF':'#4A5A73';});}
+document.getElementById('tu').onclick=function(){tab(true)};document.getElementById('tp').onclick=function(){tab(false)};tab(true);
+</script></body></html>
