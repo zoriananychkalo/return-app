@@ -12,7 +12,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #0052FF;outline-offset:2p
 #stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
 #phone{width:390px;height:844px;flex:none;transform-origin:center center;box-shadow:0 30px 80px rgba(10,31,68,.25);border-radius:44px;overflow:hidden;background:#fff}
 @media (max-width:430px){#phone{border-radius:0;box-shadow:none}}
-#note{position:fixed;left:0;right:0;bottom:6px;text-align:center;font-size:12px;color:#4A5A73}
+#note{position:fixed;left:0;right:0;bottom:1px;text-align:center;font-size:12px;color:#4A5A73}
 @media (max-width:430px){#note{display:none}}
 </style></head><body>
 <div id="stage"><div id="phone">
@@ -45,7 +45,7 @@ Enter the code by hand</a>
 </div>
 </div>
 </div></div>
-<div id="note">Concept prototype by students · not an official Re-turn app · sample data only</div>
+<div id="note">Requirements Engineering project for ATU Sligo</div>
 <script>
 function fit(){var p=document.getElementById('phone');var s=Math.min(innerWidth/390,(innerHeight-(innerWidth>430?34:0))/844);p.style.transform='scale('+s+')';}
 addEventListener('resize',fit);fit();
